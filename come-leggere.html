@@ -130,6 +130,23 @@ table.chips{border-collapse:collapse;width:100%;background:#fff;border:2px solid
 table.chips td{padding:8px 10px;border-top:1px solid #eee3d5;vertical-align:middle}
 table.chips td:first-child{width:46%}
 .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px;margin-top:22px}
+
+/* telefono: ingredienti in lista sopra, procedimento sotto, niente scroll di lato */
+.vista{display:none}
+@media (max-width:700px){
+  .vista{display:block;width:100%;margin:0 0 10px;padding:10px 12px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:#fff;border:2px solid #e6d9c8;border-radius:999px;cursor:pointer}
+  .scroll:not(.tabella){overflow:visible;border:none;background:none}
+  .scroll:not(.tabella) table.ric{display:block;min-width:0;width:100%;font-size:1rem;line-height:1.35}
+  .scroll:not(.tabella) table.ric tbody,.scroll:not(.tabella) table.ric tr{display:block}
+  .scroll:not(.tabella) table.ric th:not(.ing-h),.scroll:not(.tabella) td.act,.scroll:not(.tabella) td.empty{display:none}
+  .scroll:not(.tabella) th.ing-h{display:block;position:static;border:none;border-radius:10px 10px 0 0;padding:8px 12px;font-size:1rem}
+  .scroll:not(.tabella) td.ing{display:block;position:static;min-width:0;max-width:none;box-shadow:none;border-top:none;padding:8px 12px}
+  .scroll:not(.tabella) tr:last-child td.ing{border-radius:0 0 0 10px}
+  .scroll:not(.tabella) td.ing .q{display:inline;margin-right:.3em}
+  .scroll:not(.tabella) + .hint{display:none}
+  .scroll.tabella td.ing{min-width:112px;max-width:130px;padding:6px}
+  .scroll.tabella td.act{min-width:96px}
+}
 </style>
 </head>
 <body>
@@ -146,7 +163,7 @@ table.chips td:first-child{width:46%}
   <h2>1 · Un esempio</h2>
   <p>Una tabella di prova (schematica, non è una ricetta completa). Guardala prima da sola, poi leggi la spiegazione sotto.</p>
   <div class="legenda"><b>Colori:</b><span class="lg c-blu"><i></i>secchi</span><span class="lg c-rosso"><i></i>liquidi</span><span class="lg c-giallo"><i></i>finitura</span><span class="lg c-viola"><i></i>tutto unito</span></div>
-  <div class="scroll"><table class="ric">
+  <div class="scroll tabella"><table class="ric">
 <tr><th class="ing-h">Ingredienti</th><th>1<small>→</small></th><th>2<small>→</small></th><th>3<small>→</small></th><th>4<small>fine</small></th></tr>
 <tr><td class="ing c-blu"><span class="q">150 g</span>farina</td><td class="act c-blu" rowspan="2"><span class="ico">🥄</span><b>mescolare</b></td><td class="act c-viola" rowspan="4"><span class="ico">🔵➕🔴</span><b>unire</b><span class="chip ok">✅ niente grumi</span></td><td class="act c-viola" rowspan="4"><span class="ico">🔥</span><b>cuocere in padella</b><span class="chip temp">🌡️ fuoco medio</span><span class="chip t">⏰ 2 min per lato</span></td><td class="act c-viola" rowspan="5"><span class="ico">🍽️</span><b>servire spolverizzando</b></td></tr>
 <tr><td class="ing c-blu"><span class="q">1 cucchiaino</span>lievito</td></tr>
@@ -166,7 +183,7 @@ table.chips td:first-child{width:46%}
 
   <h2>2 · Le regole</h2>
   <ul class="regole">
-    <li><span class="ic">⬅️</span><div><b>Colonna di sinistra = ingredienti</b>Con la dose sopra in grassetto, uno per riga, nell'ordine in cui li userai. Sul telefono questa colonna resta ferma mentre scorri.</div></li>
+    <li><span class="ic">⬅️</span><div><b>Colonna di sinistra = ingredienti</b>Con la dose sopra in grassetto, uno per riga, nell'ordine in cui li userai. Quando scorri la tabella di lato, questa colonna resta ferma. Sul telefono le ricette mostrano prima la lista degli ingredienti con il procedimento sotto; la tabella si apre con il pulsante «📊 Mostra la tabella completa».</div></li>
     <li><span class="ic">➡️</span><div><b>Da sinistra a destra = il tempo che passa</b>Le colonne sono numerate 1, 2, 3… in cima. Fai le azioni in quell'ordine.</div></li>
     <li><span class="ic">↕️</span><div><b>Riquadro alto = unisci quelle righe</b>Un'azione che si allunga su più righe si fa su tutti quegli ingredienti insieme (o sul risultato dei passi prima).</div></li>
     <li><span class="ic">⬜</span><div><b>Cella bianca = questo ingrediente aspetta</b>Non succede niente finché più a destra un riquadro non lo include.</div></li>

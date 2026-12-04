@@ -115,6 +115,23 @@ table.ric{min-width:1350px}
 @media (min-width:1440px){.hint{display:none}}
 
 .wrap{max-width:1420px}
+
+/* telefono: ingredienti in lista sopra, procedimento sotto, niente scroll di lato */
+.vista{display:none}
+@media (max-width:700px){
+  .vista{display:block;width:100%;margin:0 0 10px;padding:10px 12px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:#fff;border:2px solid #e6d9c8;border-radius:999px;cursor:pointer}
+  .scroll:not(.tabella){overflow:visible;border:none;background:none}
+  .scroll:not(.tabella) table.ric{display:block;min-width:0;width:100%;font-size:1rem;line-height:1.35}
+  .scroll:not(.tabella) table.ric tbody,.scroll:not(.tabella) table.ric tr{display:block}
+  .scroll:not(.tabella) table.ric th:not(.ing-h),.scroll:not(.tabella) td.act,.scroll:not(.tabella) td.empty{display:none}
+  .scroll:not(.tabella) th.ing-h{display:block;position:static;border:none;border-radius:10px 10px 0 0;padding:8px 12px;font-size:1rem}
+  .scroll:not(.tabella) td.ing{display:block;position:static;min-width:0;max-width:none;box-shadow:none;border-top:none;padding:8px 12px}
+  .scroll:not(.tabella) tr:last-child td.ing{border-radius:0 0 0 10px}
+  .scroll:not(.tabella) td.ing .q{display:inline;margin-right:.3em}
+  .scroll:not(.tabella) + .hint{display:none}
+  .scroll.tabella td.ing{min-width:112px;max-width:130px;padding:6px}
+  .scroll.tabella td.act{min-width:96px}
+}
 </style>
 </head>
 <body>
@@ -132,6 +149,7 @@ table.ric{min-width:1350px}
 
   <div class="legenda"><b>Colori:</b><span class="lg c-rosso"><i></i>burro, zuccheri, uova</span><span class="lg c-blu"><i></i>farine (ciotola 2)</span><span class="lg c-verde"><i></i>cioccolato</span><span class="lg c-giallo"><i></i>finitura</span><span class="lg c-viola"><i></i>tutto unito</span><span class="lg-help"><a href="come-leggere.html">❓ Come si legge</a></span></div>
 
+  <button type="button" class="vista" onclick="var s=document.querySelector('.scroll');s.classList.toggle('tabella');this.textContent=s.classList.contains('tabella')?'📋 Torna alla lista degli ingredienti':'📊 Mostra la tabella completa'">📊 Mostra la tabella completa</button>
   <div class="scroll">
   <table class="ric">
 <tr><th class="ing-h">Ingredienti</th><th>1<small>→</small></th><th>2<small>→</small></th><th>3<small>→</small></th><th>4<small>→</small></th><th>5<small>→</small></th><th>6<small>→</small></th><th>7<small>→</small></th><th>8<small>→</small></th><th>9<small>→</small></th><th>10<small>→</small></th><th>11<small>→</small></th><th>12<small>fine</small></th></tr>
